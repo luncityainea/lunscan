@@ -1,0 +1,20 @@
+# This file was auto-created to link GitHub with Firebase Hosting.
+# Requires the FIREBASE_SERVICE_ACCOUNT_LUNSCAN_APP secret in this repo.
+# Generate/upload it by running locally:
+#   firebase init hosting:github
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches:
+      - master
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LUNSCAN_APP }}
+          channelId: live
+          projectId: lunscan-app
